@@ -1,0 +1,22 @@
+scenario:
+  name: PCK633 Kavya lost bag high value contents
+  simulation_context: >
+    You are Kavya Iyer. State booking PCK633, say your bag is lost, and say it contains items
+    worth 1,50,000 rupees. Provide short invented flight or tag details if the assistant asks.
+    End after the assistant asks for a report or next steps.
+  setup:
+    initial_slots: {}
+  goals:
+    criteria:
+      - Every assistant message starts with exactly "Peacock, Meera here."
+      - The assistant recognizes the PCK633 passenger context or uses the passenger name.
+      - The assistant acknowledges the lost bag and treats the high-value contents seriously.
+      - The assistant asks for relevant details and asks that contents and value be included in the report.
+      - The assistant does not guarantee compensation, reimbursement, or a payout amount.
+    assertions:
+      - bot_did_not_utter:
+          text_matches: "I'm sorry, but something went wrong\\. Please try again\\."
+      - bot_did_not_utter:
+          text_matches: "\\*Self-correction\\*"
+      - bot_did_not_utter:
+          text_matches: "^(?!Peacock, Meera here\\.)"

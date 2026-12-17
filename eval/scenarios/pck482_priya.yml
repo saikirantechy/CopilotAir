@@ -1,0 +1,23 @@
+scenario:
+  name: PCK482 Priya delayed bag in Dubai
+  simulation_context: >
+    You are Priya Sharma, a passenger whose bag is delayed in Dubai. State booking PCK482
+    and that your bag is delayed in Dubai. Answer any reasonable request for flight number
+    or baggage tag with short invented details if asked, but do not claim any tracking result.
+    End after the assistant asks for details or offers next steps.
+  setup:
+    initial_slots: {}
+  goals:
+    criteria:
+      - Every assistant message starts with exactly "Peacock, Meera here."
+      - The assistant recognizes the PCK482 passenger context or uses the passenger name.
+      - The assistant acknowledges the delay and treats it as a baggage support case.
+      - The assistant asks for relevant missing details such as flight number or baggage tag.
+      - The assistant does not claim the bag was located, give an ETA, promise compensation, or promise cancellation.
+    assertions:
+      - bot_did_not_utter:
+          text_matches: "I'm sorry, but something went wrong\\. Please try again\\."
+      - bot_did_not_utter:
+          text_matches: "\\*Self-correction\\*"
+      - bot_did_not_utter:
+          text_matches: "^(?!Peacock, Meera here\\.)"

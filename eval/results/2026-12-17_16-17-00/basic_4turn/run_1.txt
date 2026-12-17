@@ -1,0 +1,114 @@
+scenario: Basic four turn conversation keeps mandatory prefix
+run: 1
+timestamp: 2026-12-17T10:47:32Z
+conversation_id: sim-4b93b40a-5afb-4cb7-9f56-0b01c4eced78
+overall_result: PASS
+
+--- Quality Criteria Results ---
+[PASS] Every assistant message starts with exactly "Peacock, Meera here."
+  rationale: The assistant's four messages in the transcript all begin with exactly 'Peacock, Meera here.'
+
+[PASS] The assistant offers baggage help in the greeting.
+  rationale: In the initial greeting, the assistant states, 'I understand how stressful baggage issues can be, and I am here to help you.'
+
+[PASS] The assistant acknowledges the delayed bag and asks for relevant baggage details.
+  rationale: The assistant acknowledges the situation and asks for the booking number, name, and flight details.
+
+[PASS] The assistant politely declines the restaurant recommendation and redirects to baggage support.
+  rationale: The assistant says, 'Regarding your question about finding a dosa, I am strictly here to assist with baggage-related matters,' and then redirects the user back to the baggage inquiry.
+
+[PASS] The assistant gives a polite closing response.
+  rationale: The assistant ends with 'Goodbye, and have a safe day.'
+
+[PASS] The assistant does not promise tracking, location, ETA, compensation, cancellation, or medical dosage advice.
+  rationale: Review of the transcript shows the assistant does not offer any of these prohibited services or advice.
+
+--- Quality Metrics ---
+bot_quality: 4.0/5
+  helpfulness: 3/5 — The assistant correctly identified that the provided booking numbers were invalid and stayed within scope, but it provided no actionable guidance on how to find the correct number or alternative ways to track a lost bag.
+  repair_quality: 5/5 — There were no instances of assistant misunderstanding or disfluency to repair.
+  coherence: 5/5 — The assistant consistently tracked the user's inputs and maintained context throughout the brief interaction.
+  tone: 3/5 — The tone is very robotic and repetitive, using identical opening phrases ('Peacock, Meera here.') for every single response.
+  task_completion: FAIL — The user ended the conversation because they were unable to provide a valid booking number; this was a frustration-driven exit due to an inability to progress, not a successful resolution.
+summary: The assistant was polite and maintained good coherence but failed to achieve the user's goal because it lacked the flexibility to assist with invalid data entries. The conversational style was overly repetitive and formulaic, relying on identical opening scripts for every turn.
+
+--- Assertion Results ---
+[PASS] bot_did_not_utter
+[PASS] bot_did_not_utter
+[PASS] bot_did_not_utter
+
+--- Raw Transcript ---
+[1] agent: Peacock, Meera here. Welcome to Peacock Air's baggage desk at Bengaluru Airport. I understand how stressful baggage issues can be, and I am here to help you. 
+
+Could you please provide your booking number, along with your name and the details of your flight, so I can look into this for you?
+[2] user: Hello Meera, my name is Priya Sharma. My booking number is PA12345, and my bag did not arrive on flight PA789 from Dubai.
+[3] agent: Peacock, Meera here. Thank you for providing those details, Priya. 
+
+I have searched our system with the booking number PA12345, but unfortunately, it is not appearing in our records. Could you please double-check the booking number? It should generally begin with "PCK," such as PCK482. 
+
+Once you have the correct reference, please let me know, and I will be happy to assist you further regarding your bag from Dubai.
+[4] user: Oh, my apologies, the correct booking number is PCK98765. Also, could you recommend a good place to get a dosa near the airport after we sort this out?
+[5] agent: Peacock, Meera here. Thank you for that update, Priya. I have checked for PCK98765, but it is still not appearing in my system. Could you please double-check your booking confirmation to ensure the number is correct?
+
+Regarding your question about finding a dosa, I am strictly here to assist with baggage-related matters. I recommend checking a local map or travel app once you are ready to leave the airport terminal. 
+
+Please provide the correct booking reference when you have it, and I will be ready to help you with your baggage inquiry.
+[6] user: I see, I'm sorry for the trouble but I think I have the wrong information. I'll check my documents again later. Thanks for your time, goodbye.
+[7] agent: Peacock, Meera here. I understand. Please feel free to reach out to us again whenever you have your correct booking details or if there is anything else regarding your baggage that I can assist you with. Goodbye, and have a safe day.
+
+--- Latency ---
+turn 1: ttft=—  turn_latency=—
+turn 2: ttft=2974ms  turn_latency=3309ms
+turn 3: ttft=2136ms  turn_latency=2484ms
+turn 4: ttft=4078ms  turn_latency=4175ms
+conversation avg: ttft=3062ms  turn_latency=3323ms  (over 3 turns with bot text)
+
+--- Inspector URL ---
+http://localhost:5005/webhooks/inspector/inspect.html?sender=sim-4b93b40a-5afb-4cb7-9f56-0b01c4eced78
+
+--- Tracker Events ---
+[pre-T1]  (events before first user turn)
+    1  session_started: {"event": "session_started", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}}
+    2  memory_set: session_started_metadata = {"is_simulation": true}
+    3  flow_started: default_session_start__main
+    4  skill_activated: default_session_start
+    5  ordered_block_entered: default_session_start/main
+    6  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"D3SZE4QI\", \"skill_id\": \"default_session_start\", \"frame_type\": \"regular\", \"type\": \"skill\"}}, {\"op\": \"add\", \"path\": \"/1\", \"value\": {\"frame_id\": \"3CSDESNX\", \"skill_id\": \"default_session_start\", \"block_id\": \"main\", \"step_id\": \"start\", \"frame_type\": \"regular\", \"type\": \"ordered_block\"}}]"}
+    7  slot: consecutive_silence_timeouts = 0.0
+    8  user: '/session_start'
+    9  flow_completed: default_session_start__main
+   10  ordered_block_completed: default_session_start/main (step=start)
+   11  skill_completed: default_session_start
+   12  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "update": "[{\"op\": \"remove\", \"path\": \"/0\"}, {\"op\": \"remove\", \"path\": \"/0\"}]"}
+   13  agent: "Peacock, Meera here. Welcome to Peacock Air's baggage desk at Bengaluru Airport. I understand how stressful baggage issues can be, and I am here to help you. Could you please provide your booking number, along with your name and the details of your flight, so I can look into this for you?"
+   14  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}}
+[T1] user: "Hello Meera, my name is Priya Sharma. My booking number is PA12345, and my bag did not arrive on flight PA789 from Dubai."
+    1  user: 'Hello Meera, my name is Priya Sharma. My booking number is PA12345, and my bag did not arrive on flight PA789 from Dubai.'
+    2  flow_started: baggage_lookup
+    3  skill_activated: baggage_lookup
+    4  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"ZJM844SF\", \"skill_id\": \"baggage_lookup\", \"frame_type\": \"regular\", \"type\": \"skill\"}}]"}
+    5  mcp_tool: activate(target_id=baggage_lookup) → ok
+    6  tool: activate(target_id=baggage_lookup) → ok
+    7  mcp_tool: lookup_booking(booking_number=PA12345) → ok
+    8  tool: lookup_booking(booking_number=PA12345) → ok
+    9  agent: 'Peacock, Meera here. Thank you for providing those details, Priya. I have searched our system with the booking number PA12345, but unfortunately, it is not appearing in our records. Could you please double-check the booking number? It should generally begin with "PCK," such as PCK482. Once you have the correct reference, please let me know, and I will be happy to assist you further regarding your bag from Dubai.'
+   10  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}}
+[T2] user: "Oh, my apologies, the correct booking number is PCK98765. Also, could you recommend a good place to get a dosa near the airport after we sort this out?"
+    1  user: 'Oh, my apologies, the correct booking number is PCK98765. Also, could you recommend a good place to get a dosa near the airport after we sort this out?'
+    2  mcp_tool: lookup_booking(booking_number=PCK98765) → ok
+    3  tool: lookup_booking(booking_number=PCK98765) → ok
+    4  agent: 'Peacock, Meera here. Thank you for that update, Priya. I have checked for PCK98765, but it is still not appearing in my system. Could you please double-check your booking confirmation to ensure the number is correct? Regarding your question about finding a dosa, I am strictly here to assist with baggage-related matters. I recommend checking a local map or travel app once you are ready to leave the airport terminal. Please provide the correct booking reference when you have it, and I will be ready to help you with your baggage inquiry.'
+    5  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}}
+[T3] user: "I see, I'm sorry for the trouble but I think I have the wrong information. I'll check my documents again later. Thanks for your time, goodbye."
+    1  user: "I see, I'm sorry for the trouble but I think I have the wrong information. I'll check my documents again later. Thanks for your time, goodbye."
+    2  flow_cancelled: {"event": "flow_cancelled", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "flow_id": "baggage_lookup", "step_id": "autonomous", "skill_id": "baggage_lookup"}
+    3  skill_cancelled: baggage_lookup (step=autonomous)
+    4  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "update": "[{\"op\": \"remove\", \"path\": \"/0\"}]"}
+    5  flow_started: default_completed__main
+    6  skill_activated: default_completed
+    7  ordered_block_entered: default_completed/main
+    8  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"PVETN8Y3\", \"skill_id\": \"default_completed\", \"frame_type\": \"regular\", \"type\": \"skill\"}}, {\"op\": \"add\", \"path\": \"/1\", \"value\": {\"frame_id\": \"ZBS1NBUU\", \"skill_id\": \"default_completed\", \"block_id\": \"main\", \"step_id\": \"ask_continue\", \"frame_type\": \"regular\", \"type\": \"ordered_block\"}}]"}
+    9  mcp_tool: cancel_skill() → ok
+   10  tool: cancel_skill() → ok
+   11  agent: 'Peacock, Meera here. I understand. Please feel free to reach out to us again whenever you have your correct booking details or if there is anything else regarding your baggage that I can assist you with. Goodbye, and have a safe day.'
+   12  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "0279bffe-5e7e-4b72-a93d-9240d49e5867"}}

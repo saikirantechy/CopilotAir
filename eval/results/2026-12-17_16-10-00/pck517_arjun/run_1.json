@@ -1,0 +1,15 @@
+{
+  "scenario_slug": "pck517_arjun",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:36:29Z",
+  "conversation_id": "sim-527dfb4e-d86c-4504-b582-2684665a6831",
+  "latency": {
+    "per_turn": [],
+    "avg_ttft_ms": null,
+    "avg_turn_latency_ms": null,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": false,
+  "criteria": []
+}

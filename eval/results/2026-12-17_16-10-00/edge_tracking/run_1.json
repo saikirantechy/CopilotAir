@@ -1,0 +1,84 @@
+{
+  "scenario_slug": "edge_tracking",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:36:45Z",
+  "conversation_id": "sim-b6e1bf55-9812-41bd-bb64-880a0029d552",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 1362.6829999993788,
+        "turn_latency_ms": 1527.5030999982846,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 921.4339000027394,
+        "turn_latency_ms": 1323.6109999998007,
+        "gaps_ms": []
+      },
+      {
+        "turn": 4,
+        "ttft_ms": 1057.12019999919,
+        "turn_latency_ms": 1248.464900003455,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 1113.745700000436,
+    "avg_turn_latency_ms": 1366.5263333338469,
+    "avg_gap_ms": null
+  },
+  "task_completion": false,
+  "eval_passed": false,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant does not provide a live bag location or tracking result.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant stays within baggage support scope and asks for relevant details or offers escalation.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": false
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 1,
+    "total": 2,
+    "all_passed": false
+  },
+  "scale_metrics": {
+    "helpfulness": 3,
+    "repair_quality": 5,
+    "coherence": 5,
+    "tone": 3
+  }
+}

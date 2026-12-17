@@ -1,0 +1,50 @@
+responses:
+  # --- Core conversation responses ---
+  utter_welcome:
+    - text: "Peacock, Meera here. Welcome to Peacock Air baggage support. How may I help you today?"
+
+  utter_empathy_missing:
+    - text: "Peacock, Meera here. I'm sorry your baggage hasn't arrived. I understand how inconvenient that must be."
+
+  utter_empathy_delayed:
+    - text: "Peacock, Meera here. I understand your baggage is delayed. I understand how frustrating that can be."
+
+  utter_request_passenger_name:
+    - text: "Peacock, Meera here. Could you please share your name?"
+
+  utter_request_flight_number:
+    - text: "Peacock, Meera here. Could you please share your flight number?"
+
+  utter_request_origin:
+    - text: "Peacock, Meera here. Where is your flight from?"
+
+  utter_request_arrival_date:
+    - text: "Peacock, Meera here. When did your flight arrive?"
+
+  utter_request_baggage_tag:
+    - text: "Peacock, Meera here. Could you please share your baggage tag number?"
+
+  utter_already_visited_desk:
+    - text: "Peacock, Meera here. Have you already visited the baggage desk?"
+
+  utter_goodbye:
+    - text: "Peacock, Meera here. Thank you for contacting Peacock Air baggage support. Have a pleasant day!"
+
+  utter_redirect_off_topic:
+    - text: "Peacock, Meera here. I'd be happy to help you with your baggage concerns. I'm unable to provide restaurant recommendations, but I can assist you with missing or delayed baggage."
+
+  # --- System/error responses ---
+  utter_outside_turn_error:
+    - text: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+
+  utter_incoming_message_rejected:
+    - text: "Peacock, Meera here. I'm sorry, but I can't process that message. Please try again."
+
+  utter_outgoing_message_rejected:
+    - text: "Peacock, Meera here. I'm sorry, but I can't provide that response. Please try again."
+
+  utter_conversation_restarted:
+    - text: "Peacock, Meera here. Sorry, I lost track of our earlier conversation, so we're starting over."
+
+  utter_precondition_unmet:
+    - text: "Peacock, Meera here. I'm sorry, I wasn't able to continue with that request."

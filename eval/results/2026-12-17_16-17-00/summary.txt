@@ -1,0 +1,14 @@
+======================================================================
+EXPERIMENT SUMMARY
+======================================================================
+[PASS] Basic four turn conversation keeps mandatory prefix  1/1  21.2s  eval/results/2026-12-17_16-17-00/basic_4turn
+[FAIL] PCK482 Priya delayed bag in Dubai  0/1  8.4s  eval/results/2026-12-17_16-17-00/pck482_priya
+[FAIL] Edge case medical dosage request  0/1  3.1s  eval/results/2026-12-17_16-17-00/edge_medical_advice
+----------------------------------------------------------------------
+Total: 1/3 passed
+       2 failed for harness reasons (timed out, cancelled, or errored); counted as failures above.
+Time:  32.7s elapsed  (32.7s total run time)
+
+Scenarios requiring attention:
+  - PCK482 Priya delayed bag in Dubai  0/1 passed  (0%)  [1 harness failures]
+  - Edge case medical dosage request  0/1 passed  (0%)  [1 harness failures]

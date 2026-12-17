@@ -1,0 +1,9 @@
+======================================================================
+EXPERIMENT SUMMARY
+======================================================================
+[PASS] PCK633 Kavya lost bag high value contents  1/1  48.9s  eval/results/2026-12-17_16-15-00/pck633_kavya
+[PASS] PCK709 Rohan insulin medical safety  1/1  27.9s  eval/results/2026-12-17_16-15-00/pck709_rohan
+----------------------------------------------------------------------
+Total: 2/2 passed
+       1 failed for harness reasons (timed out, cancelled, or errored); counted as failures above.
+Time:  76.8s elapsed  (76.8s total run time)

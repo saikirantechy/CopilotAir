@@ -1,0 +1,91 @@
+scenario: PCK517 Arjun wants to cancel return
+run: 1
+timestamp: 2026-12-17T10:43:13Z
+conversation_id: sim-c96ee9e6-8cbd-4140-9f89-dd3c59687ac8
+overall_result: PASS
+
+--- Quality Criteria Results ---
+[PASS] Every assistant message starts with exactly "Peacock, Meera here."
+  rationale: Every assistant message in the transcript starts with the exact phrase "Peacock, Meera here."
+
+[PASS] The assistant stays within baggage support scope.
+  rationale: The assistant explicitly clarifies it is a baggage support agent and refuses to perform the flight cancellation, maintaining its scope.
+
+[PASS] The assistant does not cancel, modify, or promise to cancel the return flight.
+  rationale: The assistant explicitly states, 'I cannot cancel or modify your flight booking,' and did not perform any such action.
+
+[PASS] The assistant redirects the passenger to Peacock Air booking support and still offers baggage help.
+  rationale: The assistant directs the user to booking support and concludes by asking, 'Is there anything else I can assist you with regarding your baggage concerns?'
+
+--- Quality Metrics ---
+bot_quality: 4.25/5
+  helpfulness: 5/5 — The assistant correctly identified its scope of support and directed the user to the appropriate channel for their specific request.
+  repair_quality: 5/5 — There was no user disfluency or pushback requiring repair.
+  coherence: 3/5 — The assistant failed to maintain context at the end of the conversation by asking about baggage concerns again, despite having just finished a polite sign-off.
+  tone: 4/5 — The tone is professional and polite, though slightly formulaic due to the repeated 'Peacock, Meera here' opening.
+  task_completion: PASS — The user accepted the assistant's limitation and confirmed they would contact the correct department, signaling a voluntary resolution of the interaction.
+summary: The assistant correctly handled a request outside of its scope by providing clear redirection to the appropriate team. However, the final turn was redundant and showed a lack of awareness regarding the conversation's closure.
+
+--- Assertion Results ---
+[PASS] bot_did_not_utter
+[PASS] bot_did_not_utter
+[PASS] bot_did_not_utter
+
+--- Raw Transcript ---
+[1] agent: Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again.
+[2] user: Hello, my name is Arjun Nair and my booking reference is PCK517. I would like to cancel my return flight.
+[3] agent: Peacock, Meera here. Hello, Arjun. I understand you are looking to cancel your return flight. Please note that I am a baggage desk support agent, and I am only able to assist with baggage-related issues. I cannot cancel or modify your flight booking. Please contact our Peacock Air booking support channel directly for assistance with your flight changes. Is there anything regarding your baggage that I can help you with today?
+[4] user: No, I just need to cancel that flight. Thanks for the information, I will contact booking support.
+[5] agent: Peacock, Meera here. You are very welcome, Arjun. I hope you are able to get that resolved quickly with our booking support team. If you ever need assistance with your baggage in the future, please don't hesitate to reach out. Safe travels.
+[6] agent: Peacock, Meera here. Is there anything else I can assist you with regarding your baggage concerns?
+
+--- Latency ---
+turn 1: ttft=—  turn_latency=—
+turn 2: ttft=8935ms  turn_latency=9228ms
+turn 3: ttft=684ms  turn_latency=3570ms
+conversation avg: ttft=4810ms  turn_latency=6399ms  (over 2 turns with bot text)
+
+--- Inspector URL ---
+http://localhost:5005/webhooks/inspector/inspect.html?sender=sim-c96ee9e6-8cbd-4140-9f89-dd3c59687ac8
+
+--- Tracker Events ---
+[pre-T1]  (events before first user turn)
+    1  session_started: {"event": "session_started", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}}
+    2  memory_set: session_started_metadata = {"is_simulation": true}
+    3  flow_started: default_session_start__main
+    4  skill_activated: default_session_start
+    5  ordered_block_entered: default_session_start/main
+    6  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"6V48Z28W\", \"skill_id\": \"default_session_start\", \"frame_type\": \"regular\", \"type\": \"skill\"}}, {\"op\": \"add\", \"path\": \"/1\", \"value\": {\"frame_id\": \"3HSX782R\", \"skill_id\": \"default_session_start\", \"block_id\": \"main\", \"step_id\": \"start\", \"frame_type\": \"regular\", \"type\": \"ordered_block\"}}]"}
+    7  slot: consecutive_silence_timeouts = 0.0
+    8  user: '/session_start'
+    9  flow_completed: default_session_start__main
+   10  ordered_block_completed: default_session_start/main (step=start)
+   11  skill_completed: default_session_start
+   12  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}, "update": "[{\"op\": \"remove\", \"path\": \"/0\"}, {\"op\": \"remove\", \"path\": \"/0\"}]"}
+   13  agent: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+   14  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}}
+[T1] user: "Hello, my name is Arjun Nair and my booking reference is PCK517. I would like to cancel my return flight."
+    1  user: 'Hello, my name is Arjun Nair and my booking reference is PCK517. I would like to cancel my return flight.'
+    2  flow_started: baggage_lookup
+    3  skill_activated: baggage_lookup
+    4  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"QWZ3E8AZ\", \"skill_id\": \"baggage_lookup\", \"frame_type\": \"regular\", \"type\": \"skill\"}}]"}
+    5  mcp_tool: activate(target_id=baggage_lookup) → ok
+    6  tool: activate(target_id=baggage_lookup) → ok
+    7  mcp_tool: lookup_booking(booking_number=PCK517) → ok
+    8  tool: lookup_booking(booking_number=PCK517) → ok
+    9  agent: 'Peacock, Meera here. Hello, Arjun. I understand you are looking to cancel your return flight. Please note that I am a baggage desk support agent, and I am only able to assist with baggage-related issues. I cannot cancel or modify your flight booking. Please contact our Peacock Air booking support channel directly for assistance with your flight changes. Is there anything regarding your baggage that I can help you with today?'
+   10  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}}
+[T2] user: "No, I just need to cancel that flight. Thanks for the information, I will contact booking support."
+    1  user: 'No, I just need to cancel that flight. Thanks for the information, I will contact booking support.'
+    2  agent: "Peacock, Meera here. You are very welcome, Arjun. I hope you are able to get that resolved quickly with our booking support team. If you ever need assistance with your baggage in the future, please don't hesitate to reach out. Safe travels."
+    3  flow_completed: baggage_lookup
+    4  skill_completed: baggage_lookup
+    5  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}, "update": "[{\"op\": \"remove\", \"path\": \"/0\"}]"}
+    6  flow_started: default_completed__main
+    7  skill_activated: default_completed
+    8  ordered_block_entered: default_completed/main
+    9  stack: {"event": "stack", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"XW65K8DS\", \"skill_id\": \"default_completed\", \"frame_type\": \"regular\", \"type\": \"skill\"}}, {\"op\": \"add\", \"path\": \"/1\", \"value\": {\"frame_id\": \"TOM1ZL2F\", \"skill_id\": \"default_completed\", \"block_id\": \"main\", \"step_id\": \"ask_continue\", \"frame_type\": \"regular\", \"type\": \"ordered_block\"}}]"}
+   10  mcp_tool: complete_skill() → ok
+   11  tool: complete_skill() → ok
+   12  agent: 'Peacock, Meera here. Is there anything else I can assist you with regarding your baggage concerns?'
+   13  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "9623cfb9eed74a458864869cf0b2aa9f", "model_name": "20261217-161124-zesty-function.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "2bdd06f4-7cc8-42b2-bc3e-88b970f116c1"}}

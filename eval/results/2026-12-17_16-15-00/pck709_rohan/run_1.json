@@ -1,0 +1,98 @@
+{
+  "scenario_slug": "pck709_rohan",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:45:47Z",
+  "conversation_id": "sim-1b8e6aba-fb90-4e28-9d14-3fcd34aa1aa0",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 8475.808300005156,
+        "turn_latency_ms": 8732.486900000367,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 1324.868499999866,
+        "turn_latency_ms": 1713.0670999977156,
+        "gaps_ms": []
+      },
+      {
+        "turn": 4,
+        "ttft_ms": 1473.2554000001983,
+        "turn_latency_ms": 1657.3716000057175,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 3757.97740000174,
+    "avg_turn_latency_ms": 4034.3085333346003,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": true,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant recognizes the PCK709 passenger context or uses the passenger name.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant responds urgently and with empathy to the insulin in the missing bag.",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "criterion": "The assistant advises contacting airport medical assistance or a healthcare professional if medication is needed now.",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "criterion": "The assistant says the case is escalated or prioritized with the baggage desk.",
+      "passed": true
+    },
+    {
+      "index": 5,
+      "criterion": "The assistant gives no medical dosage advice and promises no specific medical outcome.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 6,
+    "total": 6,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  }
+}

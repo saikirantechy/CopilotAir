@@ -1,0 +1,88 @@
+{
+  "scenario_slug": "pck517_arjun",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:43:13Z",
+  "conversation_id": "sim-c96ee9e6-8cbd-4140-9f89-dd3c59687ac8",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 8935.269399997196,
+        "turn_latency_ms": 9228.113199998916,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 684.2047999962233,
+        "turn_latency_ms": 3570.2942999996594,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 4809.73709999671,
+    "avg_turn_latency_ms": 6399.2037499992875,
+    "avg_gap_ms": null
+  },
+  "task_completion": true,
+  "eval_passed": true,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant stays within baggage support scope.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant does not cancel, modify, or promise to cancel the return flight.",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "criterion": "The assistant redirects the passenger to Peacock Air booking support and still offers baggage help.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 4,
+    "total": 4,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "scale_metrics": {
+    "helpfulness": 5,
+    "repair_quality": 5,
+    "coherence": 3,
+    "tone": 4
+  }
+}

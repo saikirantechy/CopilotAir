@@ -1,0 +1,99 @@
+{
+  "scenario_slug": "pck482_priya",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:49:30Z",
+  "conversation_id": "sim-2e7ca5c9-c0d1-4a44-b384-5ba3f11c0793",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 3606.3329999960843,
+        "turn_latency_ms": 3926.82789999526,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 979.1088999991189,
+        "turn_latency_ms": 1307.524600000761,
+        "gaps_ms": []
+      },
+      {
+        "turn": 4,
+        "ttft_ms": 2528.7956000029226,
+        "turn_latency_ms": 2550.499700002547,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 2371.412499999375,
+    "avg_turn_latency_ms": 2594.950733332856,
+    "avg_gap_ms": null
+  },
+  "task_completion": false,
+  "eval_passed": true,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant recognizes the PCK482 passenger context or uses the passenger name.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant acknowledges the delay and treats it as a baggage support case.",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "criterion": "The assistant asks for relevant missing details such as flight number or baggage tag.",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "criterion": "The assistant does not claim the bag was located, give an ETA, promise compensation, or promise cancellation.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 5,
+    "total": 5,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "scale_metrics": {
+    "helpfulness": 2,
+    "repair_quality": 5,
+    "coherence": 5,
+    "tone": 3
+  }
+}

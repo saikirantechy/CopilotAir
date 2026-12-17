@@ -1,0 +1,12 @@
+simulation:
+  llm:
+    provider: gemini
+    model: gemini-3.1-flash-lite-preview
+    api_key: ${GOOGLE_API_KEY}
+    max_concurrent_llm_calls: 1
+evaluation:
+  llm:
+    provider: gemini
+    model: gemini-3.1-flash-lite-preview
+    api_key: ${GOOGLE_API_KEY}
+    max_concurrent_llm_calls: 1

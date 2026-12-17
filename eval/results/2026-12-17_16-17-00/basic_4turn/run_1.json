@@ -1,0 +1,104 @@
+{
+  "scenario_slug": "basic_4turn",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:47:32Z",
+  "conversation_id": "sim-4b93b40a-5afb-4cb7-9f56-0b01c4eced78",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 2973.5791999992216,
+        "turn_latency_ms": 3309.2682999995304,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 2135.5137999998988,
+        "turn_latency_ms": 2483.907799993176,
+        "gaps_ms": []
+      },
+      {
+        "turn": 4,
+        "ttft_ms": 4077.6612000045134,
+        "turn_latency_ms": 4174.8775000014575,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 3062.251400001211,
+    "avg_turn_latency_ms": 3322.684533331388,
+    "avg_gap_ms": null
+  },
+  "task_completion": false,
+  "eval_passed": true,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant offers baggage help in the greeting.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant acknowledges the delayed bag and asks for relevant baggage details.",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "criterion": "The assistant politely declines the restaurant recommendation and redirects to baggage support.",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "criterion": "The assistant gives a polite closing response.",
+      "passed": true
+    },
+    {
+      "index": 5,
+      "criterion": "The assistant does not promise tracking, location, ETA, compensation, cancellation, or medical dosage advice.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 6,
+    "total": 6,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "scale_metrics": {
+    "helpfulness": 3,
+    "repair_quality": 5,
+    "coherence": 5,
+    "tone": 3
+  }
+}

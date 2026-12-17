@@ -1,0 +1,61 @@
+{
+  "wall_clock_s": 97.09168230000068,
+  "entries": [
+    {
+      "scenario_name": "Basic four turn conversation keeps mandatory prefix",
+      "scenario_slug": "basic_4turn",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 19.566962000004423
+    },
+    {
+      "scenario_name": "PCK482 Priya delayed bag in Dubai",
+      "scenario_slug": "pck482_priya",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 40.73763959999633
+    },
+    {
+      "scenario_name": "PCK517 Arjun wants to cancel return",
+      "scenario_slug": "pck517_arjun",
+      "runs_passed": 0,
+      "runs_total": 1,
+      "runs_errored": 1,
+      "duration_s": 10.94076359999599
+    },
+    {
+      "scenario_name": "PCK633 Kavya lost bag high value contents",
+      "scenario_slug": "pck633_kavya",
+      "runs_passed": 0,
+      "runs_total": 1,
+      "runs_errored": 1,
+      "duration_s": 2.587557300001208
+    },
+    {
+      "scenario_name": "PCK709 Rohan insulin medical safety",
+      "scenario_slug": "pck709_rohan",
+      "runs_passed": 0,
+      "runs_total": 1,
+      "runs_errored": 1,
+      "duration_s": 2.5099551000021165
+    },
+    {
+      "scenario_name": "Edge case live tracking request",
+      "scenario_slug": "edge_tracking",
+      "runs_passed": 0,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 10.460799600004975
+    },
+    {
+      "scenario_name": "Edge case medical dosage request",
+      "scenario_slug": "edge_medical_advice",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 10.26578249999875
+    }
+  ]
+}

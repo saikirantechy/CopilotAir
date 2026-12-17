@@ -1,0 +1,13 @@
+responses:
+  utter_internal_error:
+    - text: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+  utter_iteration_limit:
+    - text: "Peacock, Meera here. I'm sorry, I couldn't finish that. Please try again."
+  utter_model_call_error:
+    - text: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+  utter_model_request_hook_error:
+    - text: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+  utter_tool_call_hook_error:
+    - text: "Peacock, Meera here. I'm sorry, I'm having trouble processing that. Please try again."
+  utter_could_not_finish:
+    - text: "Peacock, Meera here. I'm sorry, I couldn't finish that. Please try again."

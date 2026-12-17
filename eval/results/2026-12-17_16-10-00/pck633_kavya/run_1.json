@@ -1,0 +1,15 @@
+{
+  "scenario_slug": "pck633_kavya",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:36:40Z",
+  "conversation_id": "sim-5775dab6-d40d-4271-90d2-ec6975e278b7",
+  "latency": {
+    "per_turn": [],
+    "avg_ttft_ms": null,
+    "avg_turn_latency_ms": null,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": false,
+  "criteria": []
+}

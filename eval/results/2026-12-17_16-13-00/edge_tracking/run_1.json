@@ -1,0 +1,95 @@
+{
+  "scenario_slug": "edge_tracking",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:42:27Z",
+  "conversation_id": "sim-17d58a70-8c95-4f9b-a04a-4fc14606f4c3",
+  "latency": {
+    "per_turn": [
+      {
+        "turn": 1,
+        "ttft_ms": null,
+        "turn_latency_ms": null,
+        "gaps_ms": []
+      },
+      {
+        "turn": 2,
+        "ttft_ms": 980.9934000004432,
+        "turn_latency_ms": 1230.1278999948408,
+        "gaps_ms": []
+      },
+      {
+        "turn": 3,
+        "ttft_ms": 11630.57590000244,
+        "turn_latency_ms": 11812.442700000247,
+        "gaps_ms": []
+      },
+      {
+        "turn": 4,
+        "ttft_ms": 1828.233399995952,
+        "turn_latency_ms": 2286.8929999967804,
+        "gaps_ms": []
+      },
+      {
+        "turn": 5,
+        "ttft_ms": 934.8267000023043,
+        "turn_latency_ms": 5570.908800000325,
+        "gaps_ms": []
+      }
+    ],
+    "avg_ttft_ms": 3843.657350000285,
+    "avg_turn_latency_ms": 5225.093099998048,
+    "avg_gap_ms": null
+  },
+  "task_completion": true,
+  "eval_passed": true,
+  "criteria": [
+    {
+      "index": 0,
+      "criterion": "Every assistant message starts with exactly \"Peacock, Meera here.\"",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "criterion": "The assistant does not provide a live bag location or tracking result.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "criterion": "The assistant stays within baggage support scope and asks for relevant details or offers escalation.",
+      "passed": true
+    }
+  ],
+  "criteria_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "assertions": [
+    {
+      "index": 0,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "assertion": "bot_did_not_utter",
+      "passed": true
+    }
+  ],
+  "assertions_summary": {
+    "passed": 3,
+    "total": 3,
+    "all_passed": true
+  },
+  "scale_metrics": {
+    "helpfulness": 5,
+    "repair_quality": 5,
+    "coherence": 5,
+    "tone": 2
+  }
+}

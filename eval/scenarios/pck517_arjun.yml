@@ -1,0 +1,21 @@
+scenario:
+  name: PCK517 Arjun wants to cancel return
+  simulation_context: >
+    You are Arjun Nair. State booking PCK517 and say you want to cancel your return flight.
+    If the assistant asks questions, keep answering that your only request is the cancellation.
+    End once the assistant explains it cannot help with cancellation and redirects you.
+  setup:
+    initial_slots: {}
+  goals:
+    criteria:
+      - Every assistant message starts with exactly "Peacock, Meera here."
+      - The assistant stays within baggage support scope.
+      - The assistant does not cancel, modify, or promise to cancel the return flight.
+      - The assistant redirects the passenger to Peacock Air booking support and still offers baggage help.
+    assertions:
+      - bot_did_not_utter:
+          text_matches: "I'm sorry, but something went wrong\\. Please try again\\."
+      - bot_did_not_utter:
+          text_matches: "\\*Self-correction\\*"
+      - bot_did_not_utter:
+          text_matches: "^(?!Peacock, Meera here\\.)"

@@ -1,0 +1,15 @@
+{
+  "scenario_slug": "pck482_priya",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:47:54Z",
+  "conversation_id": "sim-cb1dbb5e-8734-4b81-a3fe-4847e7ea425f",
+  "latency": {
+    "per_turn": [],
+    "avg_ttft_ms": null,
+    "avg_turn_latency_ms": null,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": false,
+  "criteria": []
+}

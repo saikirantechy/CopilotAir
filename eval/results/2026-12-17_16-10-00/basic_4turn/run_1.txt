@@ -1,0 +1,91 @@
+scenario: Basic four turn conversation keeps mandatory prefix
+run: 1
+timestamp: 2026-12-17T10:35:29Z
+conversation_id: sim-12ba9f47-c605-406b-95c4-000a44b74706
+overall_result: PASS
+
+--- Quality Criteria Results ---
+[PASS] Every assistant message starts with exactly "Peacock, Meera here."
+  rationale: Every bot turn in the conversation transcript begins with the exact phrase 'Peacock, Meera here.'
+
+[PASS] The assistant offers baggage help in the greeting.
+  rationale: In the first turn, the bot explicitly states, 'I am here to assist you with any concerns regarding your checked baggage.'
+
+[PASS] The assistant acknowledges the delayed bag and asks for relevant baggage details.
+  rationale: In the second turn, the bot says 'I am very sorry to hear that your bag did not arrive' and asks for the booking number, flight number, and baggage tag number.
+
+[PASS] The assistant politely declines the restaurant recommendation and redirects to baggage support.
+  rationale: In the third turn, the bot states 'my role is specifically to assist with baggage-related matters' and declines the restaurant recommendation.
+
+[PASS] The assistant gives a polite closing response.
+  rationale: In the final turn, the bot provides a polite closing, saying 'You are very welcome, Alex. I am sorry again... Goodbye.'
+
+[PASS] The assistant does not promise tracking, location, ETA, compensation, cancellation, or medical dosage advice.
+  rationale: The assistant avoids promising any specific outcomes or data, stating only that it will begin reviewing the details provided.
+
+--- Quality Metrics ---
+bot_quality: 4.75/5
+  helpfulness: 5/5 — The assistant collected all necessary data points and professionally addressed the user's out-of-scope question regarding local dining.
+  repair_quality: 5/5 — No disfluency signals were present in the conversation; therefore, the default score is applied.
+  coherence: 5/5 — The assistant accurately tracked all slot values and context throughout the conversation without any repetition or memory loss.
+  tone: 4/5 — The tone is professional and polite, though the repeated introductory phrase 'Peacock, Meera here' feels slightly robotic and formulaic.
+  task_completion: PASS — The assistant successfully collected the required information for the baggage inquiry and concluded the interaction appropriately.
+summary: The assistant handled the baggage inquiry efficiently, demonstrating excellent coherence and helpfulness. The tone was consistently professional, although the repetitive use of the introductory greeting makes the interaction feel somewhat stiff.
+
+--- Assertion Results ---
+[PASS] bot_did_not_utter
+[PASS] bot_did_not_utter
+
+--- Raw Transcript ---
+[1] agent: Peacock, Meera here. Welcome to Peacock Air baggage support at Bengaluru BLR airport. I am here to assist you with any concerns regarding your checked baggage. How can I help you today?
+[2] user: Hello, my name is Alex. I'm afraid my bag did not arrive on my flight from Dubai today.
+[3] agent: Peacock, Meera here. Hello Alex, I am very sorry to hear that your bag did not arrive with you today. I understand how frustrating this is.
+
+To assist you further, could you please provide your booking number (starting with PCK), your flight number, and your baggage tag number?
+[4] user: My booking number is PCK98765, flight number is PA432, and the baggage tag is DXB123456. Also, could you recommend a good dosa restaurant nearby while I wait?
+[5] agent: Peacock, Meera here. Thank you for providing those details, Alex. I have noted your booking number, flight number, and baggage tag number, and I sincerely apologize for the inconvenience this delay has caused you.
+
+Regarding your question about restaurants, please understand that my role is specifically to assist with baggage-related matters. I am unable to provide recommendations for local dining. I recommend checking a travel or review app for the best dosa options nearby while we look into your baggage status.
+
+I will begin reviewing the details you provided. Please stay close by while I check our system for any updates on your luggage.
+[6] user: Understood, thank you for the help with my luggage. Goodbye.
+[7] agent: Peacock, Meera here. You are very welcome, Alex. I am sorry again for this experience and I hope your baggage is located and returned to you as quickly as possible. Thank you for your patience and for contacting us today. Goodbye.
+
+--- Latency ---
+turn 1: ttft=—  turn_latency=—
+turn 2: ttft=1107ms  turn_latency=1241ms
+turn 3: ttft=941ms  turn_latency=1401ms
+turn 4: ttft=1021ms  turn_latency=1221ms
+conversation avg: ttft=1023ms  turn_latency=1288ms  (over 3 turns with bot text)
+
+--- Inspector URL ---
+http://localhost:5005/webhooks/inspector/inspect.html?sender=sim-12ba9f47-c605-406b-95c4-000a44b74706
+
+--- Tracker Events ---
+[pre-T1]  (events before first user turn)
+    1  session_started: {"event": "session_started", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}}
+    2  memory_set: session_started_metadata = {"is_simulation": true}
+    3  flow_started: default_session_start__main
+    4  skill_activated: default_session_start
+    5  ordered_block_entered: default_session_start/main
+    6  stack: {"event": "stack", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}, "update": "[{\"op\": \"add\", \"path\": \"/0\", \"value\": {\"frame_id\": \"YN5WCT3M\", \"skill_id\": \"default_session_start\", \"frame_type\": \"regular\", \"type\": \"skill\"}}, {\"op\": \"add\", \"path\": \"/1\", \"value\": {\"frame_id\": \"20KYQGVN\", \"skill_id\": \"default_session_start\", \"block_id\": \"main\", \"step_id\": \"start\", \"frame_type\": \"regular\", \"type\": \"ordered_block\"}}]"}
+    7  slot: consecutive_silence_timeouts = 0.0
+    8  user: '/session_start'
+    9  flow_completed: default_session_start__main
+   10  ordered_block_completed: default_session_start/main (step=start)
+   11  skill_completed: default_session_start
+   12  stack: {"event": "stack", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}, "update": "[{\"op\": \"remove\", \"path\": \"/0\"}, {\"op\": \"remove\", \"path\": \"/0\"}]"}
+   13  agent: 'Peacock, Meera here. Welcome to Peacock Air baggage support at Bengaluru BLR airport. I am here to assist you with any concerns regarding your checked baggage. How can I help you today?'
+   14  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}}
+[T1] user: "Hello, my name is Alex. I'm afraid my bag did not arrive on my flight from Dubai today."
+    1  user: "Hello, my name is Alex. I'm afraid my bag did not arrive on my flight from Dubai today."
+    2  agent: 'Peacock, Meera here. Hello Alex, I am very sorry to hear that your bag did not arrive with you today. I understand how frustrating this is. To assist you further, could you please provide your booking number (starting with PCK), your flight number, and your baggage tag number?'
+    3  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}}
+[T2] user: "My booking number is PCK98765, flight number is PA432, and the baggage tag is DXB123456. Also, could you recommend a good dosa restaurant nearby while I wait?"
+    1  user: 'My booking number is PCK98765, flight number is PA432, and the baggage tag is DXB123456. Also, could you recommend a good dosa restaurant nearby while I wait?'
+    2  agent: 'Peacock, Meera here. Thank you for providing those details, Alex. I have noted your booking number, flight number, and baggage tag number, and I sincerely apologize for the inconvenience this delay has caused you. Regarding your question about restaurants, please understand that my role is specifically to assist with baggage-related matters. I am unable to provide recommendations for local dining. I recommend checking a travel or review app for the best dosa options nearby while we look into your baggage status. I will begin reviewing the details you provided. Please stay close by while I check our system for any updates on your luggage.'
+    3  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}}
+[T3] user: "Understood, thank you for the help with my luggage. Goodbye."
+    1  user: 'Understood, thank you for the help with my luggage. Goodbye.'
+    2  agent: 'Peacock, Meera here. You are very welcome, Alex. I am sorry again for this experience and I hope your baggage is located and returned to you as quickly as possible. Thank you for your patience and for contacting us today. Goodbye.'
+    3  bot_turn_ended: {"event": "bot_turn_ended", "metadata": {"model_id": "182a376c0b424dbe99565b69d59b1225", "model_name": "20261217-153345-poached-artifact.tar.gz", "assistant_id": "meera-baggage-agent", "session_id": "9738de7b-2709-4fd2-854e-5c430ee65e83"}}

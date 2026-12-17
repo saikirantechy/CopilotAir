@@ -1,0 +1,20 @@
+# Voice settings for Meera's Inspector channel (browser mic/speaker in Rasa Inspector).
+# Configured for Azure AI Speech FREE tier (F0): free quotas, no paid plan required.
+# Note: Rasa Pro 3.21 voice streaming supports Azure/Deepgram (ASR) and Azure/Cartesia/
+# Deepgram/Rime (TTS) as built-in providers; there is no built-in local open-source
+# ASR/TTS engine in this build. Azure F0 is the free option.
+interruptions:
+  enabled: false
+asr:
+  name: azure
+  speech_region: ${AZURE_SPEECH_REGION}
+  language_map:
+    en:
+      language: en-IN
+tts:
+  name: azure
+  speech_region: ${AZURE_SPEECH_REGION}
+  language_map:
+    en:
+      language: en-IN
+      voice: en-IN-NeerjaNeural

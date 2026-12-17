@@ -1,0 +1,12 @@
+======================================================================
+EXPERIMENT SUMMARY
+======================================================================
+[PASS] PCK482 Priya delayed bag in Dubai  1/1  20.6s  eval/results/2026-12-17_16-19-00/pck482_priya
+[FAIL] Edge case medical dosage request  0/1  16.5s  eval/results/2026-12-17_16-19-00/edge_medical_advice
+----------------------------------------------------------------------
+Total: 1/2 passed
+       1 failed for harness reasons (timed out, cancelled, or errored); counted as failures above.
+Time:  37.1s elapsed  (37.1s total run time)
+
+Scenarios requiring attention:
+  - Edge case medical dosage request  0/1 passed  (0%)  [1 harness failures]

@@ -1,0 +1,194 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Meera — Peacock Air Baggage Support</title>
+  <style>
+    :root { --bg:#f6f8fb; --card:#fff; --ink:#17202a; --muted:#5d6d7e; --brand:#0b5f5a; --accent:#e8f6f3; --danger:#b03a2e; }
+    body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:linear-gradient(180deg,#eef7f5,#f6f8fb); color:var(--ink); }
+    .wrap { max-width:920px; margin:24px auto; padding:0 16px; }
+    .card { background:var(--card); border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.08); padding:20px; }
+    h1 { margin:0; font-size:28px; color:var(--brand); }
+    .sub { color:var(--muted); margin-top:6px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    .panel { border:1px solid #dbe7e5; border-radius:12px; padding:14px; background:#fff; }
+    label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    textarea, input[type=text] { width:100%; box-sizing:border-box; border:1px solid #cfdad8; border-radius:10px; padding:10px; font:inherit; }
+    textarea { min-height:100px; resize:vertical; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    button { border:0; border-radius:10px; padding:10px 14px; font:inherit; cursor:pointer; }
+    .primary { background:var(--brand); color:#fff; }
+    .secondary { background:var(--accent); color:var(--brand); }
+    .danger { background:#fdecea; color:var(--danger); }
+    .status { font-size:13px; color:var(--muted); margin-top:10px; white-space:pre-wrap; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--accent); color:var(--brand); font-size:12px; margin-right:6px; }
+    .resp { min-height:100px; white-space:pre-wrap; line-height:1.45; }
+    audio { width:100%; margin-top:10px; }
+    @media (max-width:800px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Meera — Peacock Air</h1>
+      <div class="sub">AI baggage support agent (Bengaluru BLR). Rasa brain + Qwen3-TTS voice.</div>
+      <div style="margin-top:10px;">
+        <span class="pill" id="sttStatus">STT: browser</span>
+        <span class="pill" id="ttsStatus">TTS: checking...</span>
+        <span class="pill" id="rasaStatus">Rasa: REST /webhooks/rest/webhook</span>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <label for="transcript">Passenger message (voice transcript / text)</label>
+          <textarea id="transcript" placeholder="Type here, or use the microphone..."></textarea>
+          <div class="row">
+            <button class="primary" id="micBtn">🎤 Start listening</button>
+            <button class="secondary" id="sendBtn">Send to Meera</button>
+            <button class="danger" id="stopAudioBtn">Stop audio</button>
+            <button class="secondary" id="resetBtn">Reset</button>
+          </div>
+          <div class="status" id="listenStatus">Mic idle. Browser Web Speech API will be used when available.</div>
+        </div>
+
+        <div class="panel">
+          <label>Meera response (validated prefix)</label>
+          <div class="resp" id="response"></div>
+          <audio id="player" controls></audio>
+          <div class="row">
+            <button class="secondary" id="replayBtn">Replay audio</button>
+          </div>
+          <div class="status" id="meta"></div>
+        </div>
+      </div>
+
+      <div class="status" id="error" style="color:#b03a2e;"></div>
+    </div>
+  </div>
+
+<script>
+const transcriptEl = document.getElementById('transcript');
+const responseEl = document.getElementById('response');
+const listenStatus = document.getElementById('listenStatus');
+const metaEl = document.getElementById('meta');
+const errorEl = document.getElementById('error');
+const player = document.getElementById('player');
+const ttsStatus = document.getElementById('ttsStatus');
+const micBtn = document.getElementById('micBtn');
+
+const RASA_URL = (window.RASA_URL || '/api/rasa');
+const TTS_URL = (window.TTS_URL || '/api/tts');
+const SENDER = 'demo_' + Math.random().toString(36).slice(2, 10);
+
+let recognition = null;
+let listening = false;
+
+function setError(msg='') { errorEl.textContent = msg; }
+function setMeta(msg='') { metaEl.textContent = msg; }
+
+async function checkTTS() {
+  try {
+    const r = await fetch('/api/tts_health');
+    const j = await r.json();
+    ttsStatus.textContent = `TTS: ${j.model_loaded ? 'loaded' : 'ready'} (${j.model_id})`;
+  } catch (e) {
+    ttsStatus.textContent = 'TTS: unavailable (start tts_server.py)';
+  }
+}
+
+function initSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    listenStatus.textContent = 'Browser SpeechRecognition not available. Use text input.';
+    micBtn.disabled = true;
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = 'en-IN';
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.onstart = () => { listening = true; micBtn.textContent = '🛑 Stop listening'; listenStatus.textContent = 'Listening...'; };
+  recognition.onend = () => { listening = false; micBtn.textContent = '🎤 Start listening'; listenStatus.textContent = 'Mic idle.'; };
+  recognition.onerror = (e) => { setError('STT error: ' + e.error); };
+  recognition.onresult = (event) => {
+    let finalText = '';
+    let interim = '';
+    for (let i = 0; i < event.results.length; i++) {
+      const t = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalText += t;
+      else interim += t;
+    }
+    transcriptEl.value = (finalText || interim).trim();
+  };
+}
+
+async function sendToMeera() {
+  setError('');
+  const message = transcriptEl.value.trim();
+  if (!message) { setError('Please enter or speak a message.'); return; }
+  setMeta('Sending to Rasa...');
+  let botText = '';
+  try {
+    const r = await fetch(RASA_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({sender: SENDER, message})
+    });
+    if (!r.ok) throw new Error(`Rasa HTTP ${r.status}: ${await r.text()}`);
+    const data = await r.json();
+    botText = (Array.isArray(data) ? data : []).map(m => m.text).filter(Boolean).join('\n');
+  } catch (e) {
+    setError('Rasa error: ' + e.message + '. Is `rasa run --enable-api --cors "*" --port 5005` running?');
+    setMeta('');
+    return;
+  }
+
+  // Client-side safety net (server/validator should also enforce).
+  const prefix = 'Peacock, Meera here.';
+  if (botText && !botText.trim().toLowerCase().startsWith(prefix.toLowerCase())) {
+    botText = prefix + ' ' + botText.trim();
+  } else if (!botText) {
+    botText = prefix + ' I am sorry, I could not get a response right now.';
+  }
+  responseEl.textContent = botText;
+  setMeta('Generating speech with Qwen3-TTS...');
+
+  try {
+    const t0 = performance.now();
+    const r = await fetch(TTS_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: botText})
+    });
+    if (!r.ok) throw new Error(`TTS HTTP ${r.status}: ${await r.text()}`);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    player.src = url;
+    await player.play();
+    const ms = Math.round(performance.now() - t0);
+    setMeta(`Speech ready in ~${ms} ms (includes network). Model: ${r.headers.get('X-Meera-Model') || 'qwen'}`);
+  } catch (e) {
+    setError('TTS error: ' + e.message + '. Is the Qwen TTS server running on port 8001?');
+    setMeta('Text response received; audio unavailable.');
+  }
+}
+
+micBtn.addEventListener('click', () => {
+  if (!recognition) return;
+  if (listening) recognition.stop(); else { setError(''); recognition.start(); }
+});
+document.getElementById('sendBtn').addEventListener('click', sendToMeera);
+document.getElementById('stopAudioBtn').addEventListener('click', () => { player.pause(); player.currentTime = 0; });
+document.getElementById('replayBtn').addEventListener('click', () => { player.currentTime = 0; player.play(); });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  transcriptEl.value=''; responseEl.textContent=''; setMeta(''); setError(''); player.removeAttribute('src'); player.load();
+});
+transcriptEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendToMeera(); } });
+
+initSpeech();
+checkTTS();
+</script>
+</body>
+</html>

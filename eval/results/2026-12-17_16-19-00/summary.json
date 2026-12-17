@@ -1,0 +1,21 @@
+{
+  "wall_clock_s": 37.08272379999835,
+  "entries": [
+    {
+      "scenario_name": "PCK482 Priya delayed bag in Dubai",
+      "scenario_slug": "pck482_priya",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 20.598174899998412
+    },
+    {
+      "scenario_name": "Edge case medical dosage request",
+      "scenario_slug": "edge_medical_advice",
+      "runs_passed": 0,
+      "runs_total": 1,
+      "runs_errored": 1,
+      "duration_s": 16.47723259999475
+    }
+  ]
+}

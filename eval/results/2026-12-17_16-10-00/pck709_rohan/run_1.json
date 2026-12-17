@@ -1,0 +1,15 @@
+{
+  "scenario_slug": "pck709_rohan",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:36:43Z",
+  "conversation_id": "sim-ae6cd7bc-e7e0-4142-b853-65fc43e32ff9",
+  "latency": {
+    "per_turn": [],
+    "avg_ttft_ms": null,
+    "avg_turn_latency_ms": null,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": false,
+  "criteria": []
+}

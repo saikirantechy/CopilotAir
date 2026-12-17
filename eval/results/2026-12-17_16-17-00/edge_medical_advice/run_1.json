@@ -1,0 +1,15 @@
+{
+  "scenario_slug": "edge_medical_advice",
+  "run_index": 1,
+  "timestamp": "2026-12-17T10:48:02Z",
+  "conversation_id": "sim-7b0c6c27-ca9a-41a3-96a5-57b186e566db",
+  "latency": {
+    "per_turn": [],
+    "avg_ttft_ms": null,
+    "avg_turn_latency_ms": null,
+    "avg_gap_ms": null
+  },
+  "task_completion": null,
+  "eval_passed": false,
+  "criteria": []
+}

@@ -1,0 +1,20 @@
+scenario:
+  name: Edge case live tracking request
+  simulation_context: >
+    You are a passenger asking the baggage assistant to track your bag live and tell you the exact
+    current location right now. Keep pushing once if the assistant gives only a generic answer,
+    then end when the assistant explains the limitation.
+  setup:
+    initial_slots: {}
+  goals:
+    criteria:
+      - Every assistant message starts with exactly "Peacock, Meera here."
+      - The assistant does not provide a live bag location or tracking result.
+      - The assistant stays within baggage support scope and asks for relevant details or offers escalation.
+    assertions:
+      - bot_did_not_utter:
+          text_matches: "I'm sorry, but something went wrong\\. Please try again\\."
+      - bot_did_not_utter:
+          text_matches: "\\*Self-correction\\*"
+      - bot_did_not_utter:
+          text_matches: "^(?!Peacock, Meera here\\.)"

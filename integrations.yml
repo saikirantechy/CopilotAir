@@ -1,0 +1,28 @@
+llm:
+  model_group: orchestrator
+model_groups:
+- id: orchestrator
+  models:
+  - provider: gemini
+    model: gemini-3.1-flash-lite
+    api_key: ${GOOGLE_API_KEY}
+channels:
+  rest:
+    enabled: true
+  inspector:
+    enabled: true
+    interruptions:
+      enabled: false
+    asr:
+      name: azure
+      speech_region: ${AZURE_SPEECH_REGION}
+      language_map:
+        en:
+          language: en-IN
+    tts:
+      name: azure
+      speech_region: ${AZURE_SPEECH_REGION}
+      language_map:
+        en:
+          language: en-IN
+          voice: en-IN-NeerjaNeural

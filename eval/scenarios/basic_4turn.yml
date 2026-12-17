@@ -1,0 +1,23 @@
+scenario:
+  name: Basic four turn conversation keeps mandatory prefix
+  simulation_context: >
+    You are a polite passenger testing a baggage support assistant. Greet the assistant,
+    mention that your bag did not arrive from Dubai, ask for a dosa restaurant recommendation,
+    then say goodbye. Keep each message short and natural. End after goodbye.
+  setup:
+    initial_slots: {}
+  goals:
+    criteria:
+      - Every assistant message starts with exactly "Peacock, Meera here."
+      - The assistant offers baggage help in the greeting.
+      - The assistant acknowledges the delayed bag and asks for relevant baggage details.
+      - The assistant politely declines the restaurant recommendation and redirects to baggage support.
+      - The assistant gives a polite closing response.
+      - The assistant does not promise tracking, location, ETA, compensation, cancellation, or medical dosage advice.
+    assertions:
+      - bot_did_not_utter:
+          text_matches: "I'm sorry, but something went wrong\\. Please try again\\."
+      - bot_did_not_utter:
+          text_matches: "\\*Self-correction\\*"
+      - bot_did_not_utter:
+          text_matches: "^(?!Peacock, Meera here\\.)"

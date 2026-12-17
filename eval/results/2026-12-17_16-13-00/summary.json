@@ -1,0 +1,21 @@
+{
+  "wall_clock_s": 69.30016549999709,
+  "entries": [
+    {
+      "scenario_name": "Edge case live tracking request",
+      "scenario_slug": "edge_tracking",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 45.57029560000228
+    },
+    {
+      "scenario_name": "PCK517 Arjun wants to cancel return",
+      "scenario_slug": "pck517_arjun",
+      "runs_passed": 1,
+      "runs_total": 1,
+      "runs_errored": 0,
+      "duration_s": 23.72041430000536
+    }
+  ]
+}
